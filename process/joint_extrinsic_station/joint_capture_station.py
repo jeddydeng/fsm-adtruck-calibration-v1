@@ -46,6 +46,8 @@ from rclpy.qos import qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import CompressedImage, PointCloud2, PointField
 
+from camera_identity import check_pci_camera
+
 
 RED = "\033[31m"
 GREEN = "\033[32m"
@@ -342,11 +344,7 @@ class UsbCameraWorker:
         path = resolve_device(self.camera)
         expected = str(self.camera.get("expected_usb_id", "")).lower()
         actual = usb_id(path)
-        expected_pci = self.camera.get("expected_pci_address")
-        if expected_pci:
-            sys_device = Path("/sys/class/video4linux") / path.resolve().name / "device"
-            if not sys_device.exists() or str(expected_pci) not in str(sys_device.resolve()):
-                raise RuntimeError(f"{path} does not belong to PCI card {expected_pci}")
+        check_pci_camera(path, self.camera)
         if expected and actual != expected:
             raise RuntimeError(f"USB ID 应为 {expected}，实际为 {actual or 'unknown'}")
         cap = cv2.VideoCapture(str(path), cv2.CAP_V4L2)

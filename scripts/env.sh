@@ -26,7 +26,8 @@ export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-92}"
 export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}"
 export ROS_AUTOMATIC_DISCOVERY_RANGE="${ROS_AUTOMATIC_DISCOVERY_RANGE:-SUBNET}"
 if [[ ! -x "${CALIBRATION_PYTHON}" ]]; then
-  echo "Run ./install.sh first: missing ${CALIBRATION_PYTHON}" >&2
+  echo "Missing this checkout's Python environment: ${CALIBRATION_PYTHON}" >&2
+  echo "In ${CALIBRATION_ROOT}: run ./install.sh --python-only (existing ROS), then ./scripts/build.sh. See README for a new machine." >&2
   return 1
 fi
 export PATH="${CALIBRATION_ROOT}/.venv/bin:${PATH}"

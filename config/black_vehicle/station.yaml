@@ -36,32 +36,38 @@ usb_capture:
   - name: gmsl_video0
     device: /dev/video0
     identity_globs: []
-    expected_pci_address: '0000:04:00.0'
+    expected_xdma_device: xdma0_user
+    expected_pci_id: '10ee:9038'
     physical_role: pending_user_review
   - name: gmsl_video3
     device: /dev/video3
     identity_globs: []
-    expected_pci_address: '0000:04:00.0'
+    expected_xdma_device: xdma0_user
+    expected_pci_id: '10ee:9038'
     physical_role: pending_user_review
   - name: gmsl_video4
     device: /dev/video4
     identity_globs: []
-    expected_pci_address: '0000:04:00.0'
+    expected_xdma_device: xdma0_user
+    expected_pci_id: '10ee:9038'
     physical_role: pending_user_review
   - name: gmsl_video5
     device: /dev/video5
     identity_globs: []
-    expected_pci_address: '0000:04:00.0'
+    expected_xdma_device: xdma0_user
+    expected_pci_id: '10ee:9038'
     physical_role: pending_user_review
   - name: gmsl_video6
     device: /dev/video6
     identity_globs: []
-    expected_pci_address: '0000:04:00.0'
+    expected_xdma_device: xdma0_user
+    expected_pci_id: '10ee:9038'
     physical_role: pending_user_review
   - name: gmsl_video7
     device: /dev/video7
     identity_globs: []
-    expected_pci_address: '0000:04:00.0'
+    expected_xdma_device: xdma0_user
+    expected_pci_id: '10ee:9038'
     physical_role: pending_user_review
   sensor_kind: gmsl_camera
 fisheye:

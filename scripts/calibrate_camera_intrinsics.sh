@@ -28,7 +28,8 @@ case "${selection}" in
 esac
 
 if [[ "${selection}" =~ ^[1-6]$ && -n "${CALIBRATION_CAMERA_CONFIG:-}" ]]; then
-  camera_config="${CALIBRATION_ROOT}/${CALIBRATION_CAMERA_CONFIG}"
+  camera_config="${CALIBRATION_CAMERA_CONFIG}"
+  [[ "$camera_config" = /* ]] || camera_config="${CALIBRATION_ROOT}/$camera_config"
   camera_name="$("${CALIBRATION_PYTHON}" -c 'import sys,yaml; c=yaml.safe_load(open(sys.argv[1])); print(next(x["camera_name"] for x in c["cameras"] if x["index"]==int(sys.argv[2])-1))' "$camera_config" "$selection")"
 fi
 
@@ -53,8 +54,8 @@ if [[ ! -d "${image_dir}" ]]; then
 fi
 
 result_dir="${CALIBRATION_OUTPUT_ROOT:-${CALIBRATION_ROOT}/output}/intrinsics"
-# All four 1600x1200, approximately 180-degree cameras use the validated
-# robust equidistant pipeline, including the left camera.
+# All four fisheyes use the robust equidistant pipeline at their native
+# image resolution (800x600 on the black vehicle), including the left camera.
 if [[ "${model}" == fisheye ]]; then
   exec "${CALIBRATION_PYTHON}" "${CALIBRATION_ROOT}/process/robust_fisheye_intrinsics.py" \
     --input-dir "${image_dir}" \
@@ -114,7 +115,7 @@ fi
   --maximum-views "${CAMERA_CALIBRATION_MAX_VIEWS:-100}" \
   --max-view-error-px 0.8 \
   --model "${model}" \
-  "${extra_args[@]}"
+  ${extra_args[@]+"${extra_args[@]}"}
 
 echo "Calibration result (not yet installed as the live CameraInfo): ${output}"
 echo "Review the JSON quality report and undistorted images before replacing camera_info YAML."

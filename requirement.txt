@@ -1,4 +1,4 @@
-# Python 3.10 (Humble validation) / 3.12 (Jazzy deployment).
+# Black vehicle: Python 3.10 / ROS Humble. Python 3.12 / Jazzy: software CI only.
 # Use a venv with --system-site-packages so rclpy uses the ROS ABI.
 numpy==1.26.4
 scipy==1.14.1

@@ -1,63 +1,87 @@
-# fsm-adtruck-calibration-v1 · 对坐黑车
+# fsm-adtruck-calibration-v1 · 黑车标定工具
 
-`black_vehicle` 是**对坐黑车**的传感器驱动和三组标定工具分支：相机内参、四雷达/相机联合外参、四鱼眼外参与 BEV 拼接。使用 Ubuntu 22.04、ROS 2 Humble、Python 3.10；驱动和算法独立于完整 Autoware 运行。
+这里是 **black_vehicle 分支**：相机内参、四雷达/相机联合外参、四鱼眼外参及 BEV 拼接。黑车环境为 **Ubuntu 22.04 + ROS 2 Humble + 系统 Python 3.10**。标定入口不启动 Autoware、CAN 或车辆控制。
 
-## 部署位置与传感器
+## 1. 第一次安装（只做一次）
 
-黑车工控机：`cityu02@100.93.32.20`。当前项目位于 `~/projects/fsm-adtruck-calibration-v1`。2 TB NVMe 当前未在线，项目使用系统盘独立目录。
-
-| 设备 | 黑车配置 |
-|---|---|
-| 四颗雷达 | top RSHELIOS_16P；left/right RSHELIOS；rear RSE1；端口、初始外参见 `config/black_vehicle/` |
-| 六颗 GMSL | `/dev/video0,3,4,5,6,7`，UYVY 1920×1080，10 Hz；video1/2 为未接相机的空通道 |
-| 四颗鱼眼 | Pi `192.168.1.187`，MJPEG **800×600**，原图传输 10 Hz；保持原生分辨率，不拉伸为 1600×1200 |
-| 红绿灯相机 | **未安装，保留第 15 个逻辑槽、采集入口和求解流程**；缺席不阻塞其他 14 路采集 |
-
-GMSL 暂按通道编号命名，不猜测其物理方位。鱼眼网关复用工控机已有 `http://127.0.0.1:8086` 服务。现场鱼眼方位：front=ID03、rear=ID02、left=ID01、right=ID04。
-
-## 环境与一键初始化
+在工控机桌面打开终端，以普通用户执行，**不要整段使用 sudo**：
 
 ```bash
-cd ~/projects/fsm-adtruck-calibration-v1
-./install.sh --python-only    # 已有 ROS 的机器：仅建立项目隔离 Python 环境
-./scripts/build.sh           # 编译当前分支所需的三个 ROS 包
+mkdir -p ~/projects
+cd ~/projects
+git clone --branch black_vehicle --single-branch https://github.com/jeddydeng/fsm-adtruck-calibration-v1.git
+cd fsm-adtruck-calibration-v1
+git branch --show-current   # 必须输出 black_vehicle
+```
+
+如果目录已存在，不要覆盖：进入原目录，检查分支和 `git status`；确认没有本地改动后再 `git pull --ff-only`。不要在 main 上运行黑车。**每个新克隆目录都要自己安装 .venv、编译 ros_ws，其他目录安装过不算。**
+
+黑车原工控机已有 ROS 和系统依赖：
+
+```bash
+PYTHON_BIN=/usr/bin/python3 ./install.sh --python-only
+./scripts/build.sh
 ./install.sh --check
 ```
 
-全新专用 Ubuntu 可使用 `./install.sh --full`。共享工控机复用已有 ROS，不修改其 APT 源或其他工作空间。
+全新专用 Ubuntu 22.04：用下面这一条代替上面三条（请求管理员密码，安装系统依赖、ROS、Python 环境并编译）：
 
 ```bash
-~/fsm-adtruck/Autoware_sh/gmsl_camera_init.sh
+PYTHON_BIN=/usr/bin/python3 ./install.sh --full
 ```
 
-初始化脚本进入现场 SDK 的 `bash` 目录，顺序运行 `load_modules.sh`、`pcie_init_card0.sh`；包含内核匹配、并发/占用检查和当前用户访问权限设置。设备存在不代表相机在线，已按逐路读帧确认六个有效通道。
+完成后注销并重新登录。已有 ROS 但缺少系统依赖时，见[详细安装说明](docs/BLACK_VEHICLE.md#首次安装与更新)。清单：[requirement.txt](requirement.txt)、[environment/apt.txt](environment/apt.txt)。不要复制别处的 .venv / build / install。
 
-正常 Autoware 仍使用 `~/fsm-adtruck/Autoware_sh/start.sh`。标定时不必启动完整 Autoware；程序复用已存在的雷达发布者，未启动时使用本项目编译的雷达驱动。标定入口不启动底盘控制。
+**硬件前提：** 随库 GMSL 模块只支持内核 `5.15.105-0515105-generic`，其他内核需供应商提供匹配模块；脚本不会自动换内核或绕过检查。还需要正确的雷达网络配置、Pi 图传发送服务。见[开机检查](docs/BLACK_VEHICLE.md#每次开机后的检查)。
 
-## 三组标定
+## 2. 每次采集怎么操作
 
-| 工作 | 采集入口 | 求解入口 |
+进入项目目录，关闭其他占用相机的程序；三种流程不要同时运行。
+
+| 工作 | 运行命令 | 操作与结束 |
 |---|---|---|
-| 相机内参 | `./start_intrinsics.sh` | `./solve_intrinsics.sh 1 /绝对路径/采集目录` |
-| 雷达/相机联合外参 | `./start_joint.sh`，浏览器 `http://127.0.0.1:8765` | `./solve_joint.sh fixed-boards --data-root /绝对路径/数据目录 --initial /绝对路径/初始外参.yaml` |
-| 四鱼眼外参与 BEV | 同一联合采集页面，布置四角地面板 | `./solve_bev.sh detect --help`、`absolute --help`、`relative --help`、`verify --help` |
+| 单相机内参 | `./start_intrinsics.sh` | 按数字选相机，移动 ChArUco 板；点中预览窗口按 q 停止，最长 20 分钟 |
+| 四雷达 + 全部相机外参 | `./start_joint.sh` | 打开 `http://127.0.0.1:8765`，确认在线/新鲜度后点击保存；结束运行 `./stop.sh` |
+| 四鱼眼 BEV | `./start_joint.sh` | 同一页面，按[四角地面板 14 组方案](docs/BLACK_VEHICLE.md#c-四鱼眼外参及-bev)摆板、保存；结束运行 `./stop.sh` |
 
-内参按键 1～6 对应 GMSL 通道 **0、3、4、5、6、7**；7/8/9/0 对应前/后/左/右鱼眼；`-` 保留红绿灯相机入口，未安装时明确跳过。内参预览按 q/w/e/a/s/d/z/x/c 或 Ctrl+C 结束。`./stop.sh` 停止本项目后台采集并恢复原鱼眼图传模式。
+GMSL 会自动初始化，首次可能要求 sudo 密码；也可先运行 `./drivers/black_vehicle/gmsl_camera_init.sh`，不再依赖其他工程的脚本。只做鱼眼内参时，若本机 8086 网关未运行，先在另一终端运行 `./scripts/start_pi_receiver.sh fisheye` 并保持开启；已有网关不要重复启动。
 
-独立 GMSL ROS 图像发布：`./drivers/black_vehicle/start_gmsl_ros.sh`，与直接 V4L2 标定采集互斥。不要让两者同时占用相机。
+内参按键：**1/2/3/4/5/6 → GMSL video0/3/4/5/6/7；7/8/9/0 → 前/后/左/右鱼眼**。`-` 为未来红绿灯相机预留，当前未安装，选择后提示并退出。
 
-详细操作、输入输出和红绿灯相机后续接入见 [黑车使用说明](docs/BLACK_VEHICLE.md)。模拟闭环：`./scripts/validate_black_workflows.sh`；模拟结果带显式标记，不会覆盖现场标定文件。
+默认内参数据：`data/camera_data/相机名_时间/`；联合/BEV：`data/raw_extrinsic_data/时间/`。离线/过期设备跳过，其余照常保存。**保存成功不代表齐全或标定合格**：当前应有 4 份 PCD + 10 张图片，检查 manifest.json 的 `complete_required_sensor_set` 为 true。
 
-## 配置与数据
+## 3. 采完怎么计算
 
-- `config/vehicle.env`：黑车默认环境；`config/local.env`：本机覆盖项。
-- `config/black_vehicle/`：真实设备、雷达端口、现有 Autoware 初始外参、独立相机内参目录。
-- `drivers/black_vehicle/`：GMSL 初始化/ROS 发布、本项目雷达启动。
-- `drivers/pi_capture/`、`drivers/pi_gateway/`、`drivers/pi_sender/`：鱼眼协议、SDK 与配套树莓派源代码。Pi sender 不在工控机启动。
-- `ros_ws/src/`：仅保留 rslidar_sdk、rslidar_msg、相机采集/未来红绿灯桥接包；未使用的辅助车辆驱动已移除。
-- `data/`：新采集；`output/`：新求解及模拟报告。二者不提交 Git。
-- `result/`：历史算法回归参考；**不是黑车标定结果，不会安装为黑车参数**。
+```bash
+# 按采集时的按键选择相机；替换为终端显示的实际采集目录
+./solve_intrinsics.sh 1 /绝对路径/GMSL采集目录
+./solve_intrinsics.sh 7 /绝对路径/前鱼眼采集目录
+```
 
-ChArUco：12×8，格长 70 mm、标记 50 mm，DICT_5X5_100。联合/BEV 靶板：900×900 mm、Tag16h5，详见 `config/boards.yaml`。
+内参结果在 output/intrinsics/，审核报告和去畸变图后才安装到黑车内参目录。联合外参还需本车相机初始位姿；BEV 需四鱼眼内参及车体/地面坐标约定。请按[完整中文操作说明](docs/BLACK_VEHICLE.md)继续，不要套用历史车辆参数。[英文维护与操作说明](docs/OPERATIONS_EN.md)供其他开发者/agent 使用。
 
-相机内参、初始外参必须来自本车相同分辨率的测量。当前四雷达位姿是现有 Autoware 初值；黑车尚无实拍标定板数据。模拟数据只验证软件可执行性和数值正确性，不能替代实车标定精度验收。
+## 黑车设备与目录
+
+| 设备 | 当前配置 |
+|---|---|
+| 四雷达 | top RSHELIOS_16P；left/right RSHELIOS；rear RSE1；端口及初值在 config/black_vehicle/ |
+| 六 GMSL | /dev/video0,3,4,5,6,7，UYVY 1920×1080、10 Hz；video1/2 空接。按通道命名，不猜测朝向 |
+| 四鱼眼 | Pi 192.168.1.187，MJPEG **800×600**、10 Hz；front=ID03、rear=ID02、left=ID01、right=ID04 |
+| 红绿灯相机 | 未安装；保留第 15 个槽及采集/求解入口，缺席不阻塞其余 14 路 |
+
+- config/vehicle.env：黑车默认值；config/local.env.example：可选本机覆盖示例（Humble/domain 0）。
+- config/black_vehicle/：设备映射、雷达端口、已有 Autoware 初值、待填写的本车内参。
+- drivers/black_vehicle/：GMSL 初始化及 ROS 发布、雷达启动；厂商许可声明保留。
+- drivers/pi_capture、pi_gateway、pi_sender：鱼眼 SDK、工控机接收与树莓派发送程序。工控机不要运行 Pi sender。
+- ros_ws/src/：rslidar_sdk、rslidar_msg、camera_usb_pkg 三个 ROS 包。
+- data/、output/：采集与求解输出，不入 Git；result/：历史回归样本，**不是黑车标定结果**。
+
+## 常见问题与验证
+
+- 找不到 .venv/bin/python 或 ROS 包：在**当前目录**重新完成第 1 步，不要复制旧编译文件。
+- 没有 /dev/video：运行本项目 GMSL 初始化；模块/内核不匹配时停止，联系供应商。
+- `does not belong to ...`：新版核对视频设备与 xdma0_user 的归属和 PCI ID 10ee:9038，允许总线号变化。不要删除身份检查；检查自定义配置是否仍残留旧 expected_pci_address。
+- 不弹网页：手动打开本机 http://127.0.0.1:8765；远程访问用 SSH 隧道，见详细说明。
+- 内参采集 status 2：不足 20 张合格板图，录像仍保留；不是崩溃，也不是标定完成。
+
+软件检查：`./install.sh --check`；三流程模拟：`./scripts/validate_black_workflows.sh`。[验证记录及边界](docs/BLACK_VALIDATION.md)。模拟通过不等于实车精度通过，结果不会自动写入 Autoware。

@@ -83,14 +83,18 @@ if [[ "${selection}" =~ ^[1-6]$ ]]; then
     --pixel-format "${CAMERA_PIXEL_FORMAT:-MJPG}"
   )
 elif [[ "${selection}" == "-" ]]; then
-  if [[ -n "${CALIBRATION_STATION_CONFIG:-}" ]] && ! "${CALIBRATION_PYTHON}" -c 'import sys,yaml; c=yaml.safe_load(open(sys.argv[1])); sys.exit(0 if c["traffic_camera"].get("installed",True) else 1)' "${CALIBRATION_ROOT}/${CALIBRATION_STATION_CONFIG}"; then
+  station_config="${CALIBRATION_STATION_CONFIG:-config/black_vehicle/station.yaml}"
+  [[ "$station_config" = /* ]] || station_config="${CALIBRATION_ROOT}/$station_config"
+  # A missing or malformed config is an error, not an absent optional camera.
+  traffic_installed="$("${CALIBRATION_PYTHON}" -c 'import sys,yaml; c=yaml.safe_load(open(sys.argv[1])); print(int(c["traffic_camera"].get("installed",True)))' "${station_config}")"
+  if [[ "${traffic_installed}" == 0 ]]; then
     echo 'Traffic-light camera is not installed. Slot and calibration workflow retained; skipping capture.'
     exit 0
   fi
-  ros_setup="/opt/ros/${ROS_DISTRO:-jazzy}/setup.bash"
+  ros_setup="/opt/ros/${ROS_DISTRO:-humble}/setup.bash"
   ros_topic="${TRAFFIC_LIGHT_CAMERA_TOPIC:-/sensing/camera/traffic_light_front/image_raw/compressed}"
   if [[ ! -r "${ros_setup}" ]]; then
-    echo -e "${red}WARNING: ROS 2 Jazzy setup is missing: ${ros_setup}.${reset}" >&2
+    echo -e "${red}WARNING: ROS 2 ${ROS_DISTRO:-humble} setup is missing: ${ros_setup}.${reset}" >&2
     exit 1
   fi
   set +u
