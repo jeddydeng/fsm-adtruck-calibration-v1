@@ -33,6 +33,13 @@ if [[ "${selection}" =~ ^[1-6]$ && -n "${CALIBRATION_CAMERA_CONFIG:-}" ]]; then
   camera_name="$("${CALIBRATION_PYTHON}" -c 'import sys,yaml; c=yaml.safe_load(open(sys.argv[1])); print(next(x["camera_name"] for x in c["cameras"] if x["index"]==int(sys.argv[2])-1))' "$camera_config" "$selection")"
 fi
 
+# Use the reviewed model for this physical camera when no explicit model is supplied.
+if [[ -z "${model}" && "${selection}" =~ ^[1-6]$ && -n "${CALIBRATION_CAMERA_CONFIG:-}" ]]; then
+  configured_model="$("${CALIBRATION_PYTHON}" -c 'import sys,yaml; c=yaml.safe_load(open(sys.argv[1])); print(next(x.get("calibration_model","plumb_bob") for x in c["cameras"] if x["index"]==int(sys.argv[2])-1))' "$camera_config" "$selection")"
+  if [[ "$configured_model" == rational_polynomial ]]; then
+    CAMERA_RATIONAL_MODEL="${CAMERA_RATIONAL_MODEL:-1}"
+  fi
+fi
 if [[ -z "${model}" ]]; then
   case "${selection}" in
     0|7|8|9) model="fisheye" ;;
@@ -57,10 +64,30 @@ result_dir="${CALIBRATION_OUTPUT_ROOT:-${CALIBRATION_ROOT}/output}/intrinsics"
 # All four fisheyes use the robust equidistant pipeline at their native
 # image resolution (800x600 on the black vehicle), including the left camera.
 if [[ "${model}" == fisheye ]]; then
+  reference_args=()
+  camera_config="${CALIBRATION_ROOT}/${CALIBRATION_CAMERA_CONFIG:-config/black_vehicle/camera_devices.yaml}"
+  if [[ -r "$camera_config" ]] && "${CALIBRATION_PYTHON}" -c 'import sys,yaml; c=yaml.safe_load(open(sys.argv[1])); sys.exit(0 if any(x.get("camera_name")==sys.argv[2] and x.get("fisheye_fix_k4",False) for x in c["cameras"]) else 1)' "$camera_config" "$camera_name"; then
+    reference_args+=(--fix-k4)
+  fi
+  reference="${CALIBRATION_ROOT}/config/black_vehicle/intrinsics/${camera_name}/report.json"
+  if [[ -r "$reference" ]] && "${CALIBRATION_PYTHON}" - "$reference" "$image_dir" <<'PYREF'
+import json,sys,cv2
+from pathlib import Path
+report=json.loads(Path(sys.argv[1]).read_text())
+images=sorted(p for p in Path(sys.argv[2]).iterdir() if p.suffix.lower() in ('.jpg','.png','.jpeg'))
+image=cv2.imread(str(images[0])) if images else None
+valid=(report.get('quality_pass') and report.get('real_capture') and
+       report.get('model')=='equidistant' and image is not None and
+       tuple(report.get('resolution',[]))==(image.shape[1],image.shape[0]))
+sys.exit(0 if valid else 1)
+PYREF
+  then
+    reference_args+=(--reference-report "$reference")
+  fi
   exec "${CALIBRATION_PYTHON}" "${CALIBRATION_ROOT}/process/robust_fisheye_intrinsics.py" \
     --input-dir "${image_dir}" \
     --output-dir "${result_dir}/${camera_name}_$(date +%Y%m%d_%H%M%S)" \
-    --camera-name "${camera_name}" --seed-attempts "${CAMERA_FISHEYE_SEED_ATTEMPTS:-36}"
+    --camera-name "${camera_name}" --seed-attempts "${CAMERA_FISHEYE_SEED_ATTEMPTS:-36}" "${reference_args[@]}"
 fi
 # Nanoseconds prevent concurrent validation runs for one camera from
 # overwriting each other when they start within the same second.

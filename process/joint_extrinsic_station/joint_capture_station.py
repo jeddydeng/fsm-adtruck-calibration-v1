@@ -39,6 +39,9 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'drivers/black_vehicle'))
+from xdma_identity import resolve_xdma_channel
+
 import rclpy
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
@@ -295,6 +298,8 @@ def evaluate_gate(
 
 
 def resolve_device(camera: dict[str, Any]) -> Path:
+    if 'xdma_channel' in camera:
+        return resolve_xdma_channel(camera)
     candidates: list[str] = []
     for pattern in camera.get("identity_globs", []):
         candidates.extend(sorted(glob.glob(str(pattern))))
@@ -1428,7 +1433,7 @@ function passed(name,s){if(!s || !s.online)return false;const d=s.detection||{};
 function detText(name,s){const d=s.detection||{};if(s.kind==='lidar'){const required=lidarRequired[name]||[];return `平面靶板 ${d.target_count||0} 个 · 已见 ${(d.directions||[]).join(', ')||'-'} · 应见 ${required.join(', ')||'-'}`}return `tag16h5 ${d.tag_count||0} 个 · ID ${(d.tag_ids||[]).join(', ')||'-'}`}
 function render(x){latest=x;document.getElementById('clock').textContent=x.time;const ready=document.getElementById('ready');ready.textContent=x.ready?'● 建议条件全部通过':'● 部分检测未通过（仍可采集）';ready.className=x.ready?'ok':'bad';
 document.getElementById('capture').disabled=false;const reasonText=x.reasons.length?'提示：'+x.reasons.join('；'):'全部建议条件已满足';const reasons=document.getElementById('reasons');reasons.textContent=reasonText;reasons.title=reasonText;document.getElementById('scale').textContent=x.metric_tag_size_configured?'标定板：900 mm / 有效区800 mm':'标定板尺度配置缺失';
-const groups=[{title:'四颗激光雷达',cls:'lidars',names:Object.keys(x.sensors).filter(n=>x.sensors[n].kind==='lidar')},{title:'本机摄像头',cls:'usb',names:Object.keys(x.sensors).filter(n=>['usb_camera','gmsl_camera'].includes(x.sensors[n].kind))},{title:'网络摄像头',cls:'network',names:Object.keys(x.sensors).filter(n=>['fisheye_camera','traffic_camera'].includes(x.sensors[n].kind))}];let html='';for(const group of groups){let count=0;for(const name of group.names)if(passed(name,x.sensors[name]))count++;html+=`<section class="group ${group.cls}"><h2><span>${group.title}</span><span class="group-count">通过 ${count}/${group.names.length}</span></h2><div class="grid">`;
+const groups=[{title:'四颗激光雷达',cls:'lidars',names:Object.keys(x.sensors).filter(n=>x.sensors[n].kind==='lidar')},{title:'GMSL 摄像头',cls:'usb',names:Object.keys(x.sensors).filter(n=>['usb_camera','gmsl_camera'].includes(x.sensors[n].kind))},{title:'鱼眼与预留红绿灯相机',cls:'network',names:Object.keys(x.sensors).filter(n=>['fisheye_camera','traffic_camera'].includes(x.sensors[n].kind))}];let html='';for(const group of groups){let count=0;for(const name of group.names)if(passed(name,x.sensors[name]))count++;html+=`<section class="group ${group.cls}"><h2><span>${group.title}</span><span class="group-count">通过 ${count}/${group.names.length}</span></h2><div class="grid">`;
 for(const name of group.names){const s=x.sensors[name];const pass=passed(name,s);const age=s.age_sec===null?'-':s.age_sec.toFixed(2);const detail=detText(name,s);html+=`<article class="card ${pass?'pass':'fail'} ${s.online?'online':'offline'}"><div class="title"><span class="sensor-name" title="${name}">${name}</span><span class="verdict"><i class="lamp"></i>${pass?'已通过':'未通过'}</span></div>`+
 `<div class="meta"><span class="${s.online?'online-text':'offline-text'}">${s.online?'数据在线':'数据离线'}</span> · ${s.fps.toFixed(1)} Hz · ${age}s</div><div class="det" title="${detail}">${detail}</div>`+
 `${s.preview?`<img class="preview" alt="${name}实时预览" src="/api/preview/${name}?t=${Date.now()}">`:`<div class="placeholder">等待预览数据</div>`}${s.error?`<div class="error" title="${s.error}">${s.error}</div>`:''}</article>`}html+='</div></section>'}document.getElementById('content').innerHTML=html;
@@ -1647,10 +1652,14 @@ def main() -> int:
             for camera in config["usb_capture"]["cameras"]
         ]
     )
+    if not args.traffic_only and config['fisheye'].get('transport') == 'usb':
+        usb_workers += [UsbCameraWorker(camera, config['fisheye'], state, stop, warnings)
+                        for camera in config['fisheye']['cameras']]
     for worker in usb_workers:
         worker.start()
     fisheye = (
-        None if args.traffic_only else FisheyeWorkers(config["fisheye"], state, stop, warnings)
+        None if args.traffic_only or config["fisheye"].get("transport") == "usb"
+        else FisheyeWorkers(config["fisheye"], state, stop, warnings)
     )
     if fisheye is not None:
         fisheye.start()

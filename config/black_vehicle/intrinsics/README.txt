@@ -1,1 +1,1 @@
-Black vehicle intrinsics have not been calibrated. Do not use white vehicle calibration here. GMSL: native 1920x1080 UYVY. Fisheye frames from Pi 187.
+Real black-vehicle intrinsics calibrated and independently validated on 2026-11-12. GMSL: 1920x1080; USB fisheyes: 800x600. See per-camera report.json and output/black_intrinsics_20261112 for provenance, held-out checks and previews. These are intrinsic parameters only, not vehicle extrinsic poses.

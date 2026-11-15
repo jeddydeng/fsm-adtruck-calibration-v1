@@ -3,41 +3,113 @@ pixel_format: UYVY
 width: 1920
 height: 1080
 fps: 10
-calibration_status: not_calibrated_for_black_vehicle
+calibration_status: real_capture_validated_20261112
 cameras:
 - index: 0
   camera_name: gmsl_video0
-  physical_device: /dev/video0
+  physical_device: /dev/video8
   frame_id: gmsl_video0/camera_optical_link
-  role: pending_user_review
+  role: rear_left
   identity_globs: []
+  xdma_channel: 0
+  expected_xdma_device: xdma0_user
+  expected_pci_id: 10ee:9038
+  nominal_hfov_deg: 100
+  lens_model: SG3S11AFJK
+  calibration_model: rational_polynomial
+  orientation_confirmed: true
 - index: 1
   camera_name: gmsl_video3
-  physical_device: /dev/video3
+  physical_device: /dev/video11
   frame_id: gmsl_video3/camera_optical_link
-  role: pending_user_review
+  role: rear
   identity_globs: []
+  xdma_channel: 3
+  expected_xdma_device: xdma0_user
+  expected_pci_id: 10ee:9038
+  nominal_hfov_deg: 100
+  lens_model: SG3S11AFJK
+  calibration_model: rational_polynomial
+  orientation_confirmed: true
 - index: 2
   camera_name: gmsl_video4
-  physical_device: /dev/video4
+  physical_device: /dev/video12
   frame_id: gmsl_video4/camera_optical_link
-  role: pending_user_review
+  role: front
   identity_globs: []
+  xdma_channel: 4
+  expected_xdma_device: xdma0_user
+  expected_pci_id: 10ee:9038
+  nominal_hfov_deg: 60
+  lens_model: SG3S11AFFK
+  calibration_model: plumb_bob
+  orientation_confirmed: true
 - index: 3
   camera_name: gmsl_video5
-  physical_device: /dev/video5
+  physical_device: /dev/video13
   frame_id: gmsl_video5/camera_optical_link
-  role: pending_user_review
+  role: front_left
   identity_globs: []
+  xdma_channel: 5
+  expected_xdma_device: xdma0_user
+  expected_pci_id: 10ee:9038
+  nominal_hfov_deg: 100
+  lens_model: SG3S11AFJK
+  calibration_model: rational_polynomial
+  orientation_confirmed: true
 - index: 4
   camera_name: gmsl_video6
-  physical_device: /dev/video6
+  physical_device: /dev/video14
   frame_id: gmsl_video6/camera_optical_link
-  role: pending_user_review
+  role: front_right
   identity_globs: []
+  xdma_channel: 6
+  expected_xdma_device: xdma0_user
+  expected_pci_id: 10ee:9038
+  nominal_hfov_deg: 100
+  lens_model: SG3S11AFJK
+  calibration_model: rational_polynomial
+  orientation_confirmed: true
 - index: 5
   camera_name: gmsl_video7
-  physical_device: /dev/video7
+  physical_device: /dev/video15
   frame_id: gmsl_video7/camera_optical_link
-  role: pending_user_review
+  role: rear_right
   identity_globs: []
+  xdma_channel: 7
+  expected_xdma_device: xdma0_user
+  expected_pci_id: 10ee:9038
+  nominal_hfov_deg: 100
+  lens_model: SG3S11AFJK
+  calibration_model: rational_polynomial
+  orientation_confirmed: true
+- index: 6
+  camera_name: fisheye_front
+  physical_device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:9:1.0-video-index0
+  frame_id: fisheye_front/camera_optical_link
+  role: front
+  identity_globs: []
+  calibration_model: equidistant
+  fisheye_fix_k4: true
+- index: 7
+  camera_name: fisheye_rear
+  physical_device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:8.1:1.0-video-index0
+  frame_id: fisheye_rear/camera_optical_link
+  role: rear
+  identity_globs: []
+  calibration_model: equidistant
+  fisheye_fix_k4: true
+- index: 8
+  camera_name: fisheye_left
+  physical_device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:14:1.0-video-index0
+  frame_id: fisheye_left/camera_optical_link
+  role: left
+  identity_globs: []
+  calibration_model: equidistant
+- index: 9
+  camera_name: fisheye_right
+  physical_device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:7:1.0-video-index0
+  frame_id: fisheye_right/camera_optical_link
+  role: right
+  identity_globs: []
+  calibration_model: equidistant

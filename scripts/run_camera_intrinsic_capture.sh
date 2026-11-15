@@ -34,11 +34,11 @@ restore_stream_mode() {
 trap restore_stream_mode EXIT
 
 echo "Select one camera for ChArUco intrinsic capture:"
-"${CALIBRATION_PYTHON}" -c 'import sys,yaml; d=yaml.safe_load(open(sys.argv[1])); [print("  %d  %s  (%s)" % (x["index"]+1,x["camera_name"],x["physical_device"])) for x in d["cameras"]]' "${config_file}"
-echo "  7  fisheye_front     (Pi front)"
-echo "  8  fisheye_rear      (Pi rear)"
-echo "  9  fisheye_left      (Pi left)"
-echo "  0  fisheye_right     (Pi right)"
+"${CALIBRATION_PYTHON}" -c 'import sys,yaml; d=yaml.safe_load(open(sys.argv[1])); [print("  %d  %s  (%s)" % (x["index"]+1,x["camera_name"],x["physical_device"])) for x in d["cameras"] if x["index"] < 6]' "${config_file}"
+echo "  7  fisheye_front     (configured front camera)"
+echo "  8  fisheye_rear      (configured rear camera)"
+echo "  9  fisheye_left      (configured left camera)"
+echo "  0  fisheye_right     (configured right camera)"
 echo "  -  traffic_light_front (ROS 2 compressed, 320x240 at 5 Hz)"
 echo -n "Press camera key [0-9 or -]: "
 IFS= read -r -n 1 selection
@@ -126,6 +126,15 @@ elif [[ "${selection}" == "-" ]]; then
   )
   echo "ROS 2 topic: ${ros_topic}"
   echo "Expected stream: 320x240 at 5 Hz; ROS_DOMAIN_ID=${ROS_DOMAIN_ID}."
+elif [[ "${CALIBRATION_FISHEYE_TRANSPORT:-network}" == usb ]]; then
+  case "${selection}" in
+    7) camera_index=6; camera_name=fisheye_front ;;
+    8) camera_index=7; camera_name=fisheye_rear ;;
+    9) camera_index=8; camera_name=fisheye_left ;;
+    0) camera_index=9; camera_name=fisheye_right ;;
+  esac
+  capture_source_args=(--camera-index "$camera_index" --config-file "$config_file"
+    --width 800 --height 600 --pixel-format MJPG --fps 10)
 else
   if [[ ! -x "${stream_tool}" ]]; then
     echo "Pi camera stream tool is missing: ${stream_tool}" >&2

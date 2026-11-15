@@ -12,6 +12,7 @@ from rclpy.qos import qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import CompressedImage
 import yaml
+from xdma_identity import resolve_xdma_channel
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "process/joint_extrinsic_station"))
@@ -28,10 +29,11 @@ def main():
         signal.signal(sig, lambda *_: stop.set())
 
     def run(camera, publisher):
-        device = camera["device"]
+        device = None
         while not stop.is_set():
             cap = None
             try:
+                device = str(resolve_xdma_channel(camera))
                 check_pci_camera(Path(device), camera)
                 cap = cv2.VideoCapture(device, cv2.CAP_V4L2)
                 if not cap.isOpened():

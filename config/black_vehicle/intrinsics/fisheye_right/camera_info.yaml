@@ -1,0 +1,54 @@
+image_width: 800
+image_height: 600
+camera_name: fisheye_right
+camera_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 284.1222424907962
+  - 0.0
+  - 420.1083356172137
+  - 0.0
+  - 284.08916823012356
+  - 286.5836813722944
+  - 0.0
+  - 0.0
+  - 1.0
+distortion_model: equidistant
+distortion_coefficients:
+  rows: 1
+  cols: 4
+  data:
+  - -0.08256249138368714
+  - -3.0131788196647348e-05
+  - -0.006043913791717741
+  - 0.0019410601307583496
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+projection_matrix:
+  rows: 3
+  cols: 4
+  data:
+  - 284.1222424907962
+  - 0.0
+  - 420.1083356172137
+  - 0.0
+  - 0.0
+  - 284.08916823012356
+  - 286.5836813722944
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0

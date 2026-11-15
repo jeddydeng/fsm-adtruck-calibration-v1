@@ -34,41 +34,59 @@ usb_capture:
   reconnect_delay_sec: 1.0
   cameras:
   - name: gmsl_video0
-    device: /dev/video0
+    device: /dev/video8
     identity_globs: []
     expected_xdma_device: xdma0_user
-    expected_pci_id: '10ee:9038'
-    physical_role: pending_user_review
+    expected_pci_id: 10ee:9038
+    physical_role: rear_left
+    xdma_channel: 0
+    nominal_hfov_deg: 100
+    orientation_confirmed: true
   - name: gmsl_video3
-    device: /dev/video3
+    device: /dev/video11
     identity_globs: []
     expected_xdma_device: xdma0_user
-    expected_pci_id: '10ee:9038'
-    physical_role: pending_user_review
+    expected_pci_id: 10ee:9038
+    physical_role: rear
+    xdma_channel: 3
+    nominal_hfov_deg: 100
+    orientation_confirmed: true
   - name: gmsl_video4
-    device: /dev/video4
+    device: /dev/video12
     identity_globs: []
     expected_xdma_device: xdma0_user
-    expected_pci_id: '10ee:9038'
-    physical_role: pending_user_review
+    expected_pci_id: 10ee:9038
+    physical_role: front
+    xdma_channel: 4
+    nominal_hfov_deg: 60
+    orientation_confirmed: true
   - name: gmsl_video5
-    device: /dev/video5
+    device: /dev/video13
     identity_globs: []
     expected_xdma_device: xdma0_user
-    expected_pci_id: '10ee:9038'
-    physical_role: pending_user_review
+    expected_pci_id: 10ee:9038
+    physical_role: front_left
+    xdma_channel: 5
+    nominal_hfov_deg: 100
+    orientation_confirmed: true
   - name: gmsl_video6
-    device: /dev/video6
+    device: /dev/video14
     identity_globs: []
     expected_xdma_device: xdma0_user
-    expected_pci_id: '10ee:9038'
-    physical_role: pending_user_review
+    expected_pci_id: 10ee:9038
+    physical_role: front_right
+    xdma_channel: 6
+    nominal_hfov_deg: 100
+    orientation_confirmed: true
   - name: gmsl_video7
-    device: /dev/video7
+    device: /dev/video15
     identity_globs: []
     expected_xdma_device: xdma0_user
-    expected_pci_id: '10ee:9038'
-    physical_role: pending_user_review
+    expected_pci_id: 10ee:9038
+    physical_role: rear_right
+    xdma_channel: 7
+    nominal_hfov_deg: 100
+    orientation_confirmed: true
   sensor_kind: gmsl_camera
 fisheye:
   sdk_path: drivers/pi_capture
@@ -82,6 +100,32 @@ fisheye:
     left: fisheye_left
     right: fisheye_right
   gateway_ip: 192.168.1.187
+  transport: usb
+  width: 800
+  height: 600
+  pixel_format: MJPG
+  sensor_kind: fisheye_camera
+  cameras:
+  - name: fisheye_front
+    device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:9:1.0-video-index0
+    expected_usb_id: 1bcf:0b09
+    identity_globs: []
+    physical_role: front
+  - name: fisheye_rear
+    device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:8.1:1.0-video-index0
+    expected_usb_id: 1bcf:0b09
+    identity_globs: []
+    physical_role: rear
+  - name: fisheye_left
+    device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:14:1.0-video-index0
+    expected_usb_id: 1bcf:0b09
+    identity_globs: []
+    physical_role: left
+  - name: fisheye_right
+    device: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:7:1.0-video-index0
+    expected_usb_id: 1bcf:0b09
+    identity_globs: []
+    physical_role: right
 traffic_camera:
   name: traffic_light_front
   topic: /sensing/camera/traffic_light_front/image_raw/compressed

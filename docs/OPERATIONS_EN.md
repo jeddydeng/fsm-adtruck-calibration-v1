@@ -5,6 +5,10 @@ or white_truck. The Chinese operator guide is [BLACK_VEHICLE.md](BLACK_VEHICLE.m
 Do not infer physical GMSL directions, substitute another vehicle's calibration,
 or modify live Autoware merely because a solver produced a file.
 
+## Current measured sensor profile
+
+The four fisheyes now connect directly to IPC USB at 800x600 MJPEG; Pi/gateway instructions below are legacy opt-in workflows, not current defaults. Fixed USB ports are front=9, rear=8.1, left=14, right=7. GMSL card0 channels 0/3/4/5/6/7 are rear-left/rear/front/front-left/front-right/rear-right; device nodes resolve dynamically. Measured intrinsics and the 2026-11-13 extrinsic results are documented in [the parameter directory](../config/black_vehicle/extrinsics/20261113/README.md). Degree and radian exports are separate. Live Autoware TF is not overwritten by a pull.
+
 ## Checkout and environment
 
 ```bash

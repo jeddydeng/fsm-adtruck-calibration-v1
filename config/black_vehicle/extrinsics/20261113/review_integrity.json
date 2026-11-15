@@ -1,0 +1,12 @@
+{
+  "all_rotation_matrices_valid": true,
+  "transforms_inverse_checked": true,
+  "autoware_candidate_tree_no_cycles": true,
+  "autoware_candidate_reconstructs_all_optical_poses": true,
+  "installed_sensor_count": 14,
+  "camera_count": 10,
+  "lidar_count": 4,
+  "live_autoware_modified": false,
+  "passed_sensor_count": 13,
+  "candidate_sensor_count": 0
+}

@@ -17,9 +17,23 @@ case "${1:-}" in
 esac
 [[ -d "$sdk" ]] || { echo "SDK missing: $sdk" >&2; exit 1; }
 sdk="$(cd "$sdk" && pwd)"
+# Identify only card0 video devices; USB cameras can occupy video0..7.
+card0_devices() {
+  local card node
+  card="$(readlink -f /sys/class/xdma/xdma0_user/device 2>/dev/null)"
+  [[ -d "$card" ]] || return 0
+  for node in /sys/class/video4linux/video*; do
+    [[ -e "$node/device" ]] || continue
+    if [[ "$(readlink -f "$node/device")" == "$card" ]]; then
+      printf '/dev/%s\n' "${node##*/}"
+    fi
+  done
+}
 if (( EUID != 0 && force == 0 )) && [[ -e /run/black-vehicle-gmsl-card0.initialized && -c /dev/xdma0_user ]]; then
+  mapfile -t devices < <(card0_devices)
   ready=1
-  for n in {0..7}; do [[ -c /dev/video$n && -r /dev/video$n && -w /dev/video$n ]] || ready=0; done
+  (( ${#devices[@]} == 8 )) || ready=0
+  for device in "${devices[@]}"; do [[ -c "$device" && -r "$device" && -w "$device" ]] || ready=0; done
   if (( ready )); then
     echo 'Card0 is already initialized and accessible in this boot.'
     exit 0
@@ -35,13 +49,13 @@ fi
 exec 9>/run/lock/black-vehicle-gmsl-init.lock
 flock -n 9 || { echo 'Another initialization is running.' >&2; exit 1; }
 shopt -s nullglob
-devices=(/dev/video{0..7})
+mapfile -t devices < <(card0_devices)
 if ((${#devices[@]})) && fuser "${devices[@]}" >/dev/null 2>&1; then
   echo 'Camera devices are in use. Stop camera capture before initialization.' >&2
   exit 1
 fi
 stamp=/run/black-vehicle-gmsl-card0.initialized
-if [[ -e "$stamp" && -c /dev/xdma0_user && -c /dev/video0 && "$force" == 0 ]]; then
+if [[ -e "$stamp" && -c /dev/xdma0_user && "${#devices[@]}" == 8 && "$force" == 0 ]]; then
   echo 'Card0 already initialized in this boot. Use --force to reinitialize when idle.'
   exit 0
 fi
@@ -59,11 +73,13 @@ timeout 90 bash ./load_modules.sh
 [[ -c /dev/xdma0_user ]] || { echo 'Missing /dev/xdma0_user after module load.'; exit 1; }
 timeout 180 bash ./pcie_init_card0.sh
 udevadm settle --timeout=15
-for n in {0..7}; do
-  [[ -c /dev/video$n ]] || { echo "Missing device /dev/video$n"; exit 1; }
+mapfile -t devices < <(card0_devices)
+(( ${#devices[@]} == 8 )) || { echo "Expected eight card0 video devices"; exit 1; }
+for device in "${devices[@]}"; do
+  [[ -c "$device" ]] || { echo "Missing device $device"; exit 1; }
   # Grant this login access without making devices world writable.
-  command -v setfacl >/dev/null && setfacl -m "u:$owner:rw" "/dev/video$n"
-  v4l2-ctl -d "/dev/video$n" --get-fmt-video
+  command -v setfacl >/dev/null && setfacl -m "u:$owner:rw" "$device"
+  v4l2-ctl -d "$device" --get-fmt-video
 done
 touch "$stamp"
 echo 'Card0 initialized: eight device nodes. Connected cameras must be verified by reading frames.'

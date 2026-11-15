@@ -198,6 +198,14 @@ def estimate_grid_poses(
             ).reshape(-1, 2)
             solve_camera = np.eye(3)
             solve_distortion = None
+        elif model == "rational_polynomial":
+            raw_image = image.copy()
+            image = cv2.undistortPointsIter(
+                image.reshape(-1, 1, 2), camera, distortion, None, None,
+                (cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 200, 1e-10),
+            ).reshape(-1, 2)
+            solve_camera = np.eye(3)
+            solve_distortion = None
         else:
             solve_camera = camera
             solve_distortion = distortion
@@ -206,6 +214,10 @@ def estimate_grid_poses(
         )
         if not ok:
             continue
+        if model == "rational_polynomial":
+            rotation_vector, translation = cv2.solvePnPRefineLM(
+                objects, raw_image, camera, distortion, rotation_vector, translation
+            )
         rotation, _ = cv2.Rodrigues(rotation_vector)
         normal = rotation[:, 2]
         normal /= np.linalg.norm(normal)
@@ -229,6 +241,14 @@ def estimate_tag_pose(
         )
         solve_camera = np.eye(3)
         solve_distortion = None
+    elif model == "rational_polynomial":
+        raw_image = image.copy()
+        image = cv2.undistortPointsIter(
+            image.reshape(-1, 1, 2), camera, distortion, None, None,
+            (cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 200, 1e-10),
+        ).reshape(-1, 2)
+        solve_camera = np.eye(3)
+        solve_distortion = None
     else:
         solve_camera = camera
         solve_distortion = distortion
@@ -237,6 +257,10 @@ def estimate_tag_pose(
     )
     if not ok:
         raise RuntimeError("solvePnP failed")
+    if model == "rational_polynomial":
+        rotation_vector, translation = cv2.solvePnPRefineLM(
+            objects, raw_image, camera, distortion, rotation_vector, translation
+        )
     rotation, _ = cv2.Rodrigues(rotation_vector)
     center = translation.reshape(3)
     normal = rotation[:, 2]

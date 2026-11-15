@@ -1,0 +1,1556 @@
+{
+  "schema_version": 1,
+  "vehicle": "对坐黑车",
+  "reference_frame": "velodyne_top_base_link",
+  "status": "offline_review_bundle_not_applied_to_live_autoware",
+  "convention": "p_parent = R_parent_from_sensor @ p_sensor + t_parent_from_sensor; metres; fixed XYZ roll pitch yaw in degrees; optical axes x right y down z forward",
+  "camera_count": 10,
+  "lidar_count": 4,
+  "traffic_light_camera": {
+    "installed": false,
+    "status": "reserved_absent_not_part_of_14_installed_sensors"
+  },
+  "sensors": {
+    "gmsl_video0": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "左后 GMSL 100°",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.08792229985845616,
+          0.9352885943658249,
+          -1.260655731615825
+        ],
+        "rpy_deg": [
+          -89.266978893391,
+          6.823079675833108,
+          43.29428188863771
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.01302947739749655,
+      "cross_validation_rotation_spread_deg": 0.16664008300559963,
+      "heldout_pixel_p95_px_max": 2.665962552149064,
+      "model_plane_p95_m_max": 0.04669773506643763,
+      "model_normal_p95_deg_max": 2.6004502871772837,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "gmsl_video3": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "正后 GMSL 100°",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          -2.999405404277823,
+          -0.18941523138568536,
+          -1.489154094462947
+        ],
+        "rpy_deg": [
+          -85.13854383967067,
+          -1.8524803480325998,
+          88.86678688802189
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.019301659356771302,
+      "cross_validation_rotation_spread_deg": 0.258985371730812,
+      "heldout_pixel_p95_px_max": 2.1090638739651264,
+      "model_plane_p95_m_max": 0.029188133443855967,
+      "model_normal_p95_deg_max": 6.094533539907951,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "gmsl_video4": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "正前 GMSL 60°",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.2140877524721851,
+          -0.010481502306799895,
+          -1.6294099532817958
+        ],
+        "rpy_deg": [
+          -94.73173009288271,
+          -1.6641348827510274,
+          -90.43584735111342
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.01944747549230221,
+      "cross_validation_rotation_spread_deg": 0.22474001892596354,
+      "heldout_pixel_p95_px_max": 1.5569325197648167,
+      "model_plane_p95_m_max": 0.03252377010305817,
+      "model_normal_p95_deg_max": 1.9042839016822664,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "gmsl_video5": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "左前 GMSL 100°",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.20665959513483137,
+          0.9470426219014627,
+          -1.2693474545514443
+        ],
+        "rpy_deg": [
+          -94.85714451514112,
+          3.9121186843000566,
+          -25.94938999714518
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.008167071639580286,
+      "cross_validation_rotation_spread_deg": 0.062092537762531715,
+      "heldout_pixel_p95_px_max": 1.9477141080069709,
+      "model_plane_p95_m_max": 0.044644533825229656,
+      "model_normal_p95_deg_max": 2.592237428860669,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "gmsl_video6": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "右前 GMSL 100°",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.2657696785626997,
+          -0.8944876825387053,
+          -1.2776429662672057
+        ],
+        "rpy_deg": [
+          -96.63099501712415,
+          1.4571362821871412,
+          -142.4582544074484
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.01263318483956,
+      "cross_validation_rotation_spread_deg": 0.14039873583609502,
+      "heldout_pixel_p95_px_max": 2.3656207735968335,
+      "model_plane_p95_m_max": 0.03970882658071506,
+      "model_normal_p95_deg_max": 3.8579329324569067,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "gmsl_video7": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "右后 GMSL 100°",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.14607618398787678,
+          -0.884422522780854,
+          -1.2717446503944432
+        ],
+        "rpy_deg": [
+          -92.9180306947489,
+          -4.244901955022031,
+          148.05444771103325
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.015266941116389592,
+      "cross_validation_rotation_spread_deg": 0.2491305892429782,
+      "heldout_pixel_p95_px_max": 1.7706328581289985,
+      "model_plane_p95_m_max": 0.04534096562486197,
+      "model_normal_p95_deg_max": 6.0121555348787,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "lidar_front_left": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "左雷达 RSHELIOS",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.18431948527771974,
+          0.9254387465621279,
+          -1.2710749992977175
+        ],
+        "rpy_deg": [
+          -0.7571472974230276,
+          2.090625419691149,
+          -1.785812168091557
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.009225785381144927,
+      "cross_validation_rotation_spread_deg": 0.1759517098307308,
+      "heldout_pixel_p95_px_max": null,
+      "model_plane_p95_m_max": 0.026696484154672993,
+      "model_normal_p95_deg_max": 1.9255939970058629,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "lidar_front_right": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "右雷达 RSHELIOS",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.22998432280745545,
+          -0.8819993016198578,
+          -1.2608340308779065
+        ],
+        "rpy_deg": [
+          4.474391913955569,
+          1.8980401845274693,
+          6.673430889796994
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.01434224058395427,
+      "cross_validation_rotation_spread_deg": 0.21638503808377813,
+      "heldout_pixel_p95_px_max": null,
+      "model_plane_p95_m_max": 0.029129470188557046,
+      "model_normal_p95_deg_max": 2.2019218822143767,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "lidar_rear": {
+      "checks": {
+        "optimizer": true,
+        "translation_spread_lt_7cm": true,
+        "rotation_spread_lt_0_7deg": true,
+        "plane_p95_lt_10cm": true,
+        "normal_p95_lt_10deg": true,
+        "pixel_p95_lt_3px": true
+      },
+      "failed_checks": [],
+      "role": "后雷达 RSE1",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          -3.0443140138844864,
+          -0.0125759001966521,
+          -1.3066762248441572
+        ],
+        "rpy_deg": [
+          -1.8889918938011072,
+          -3.173073567239429,
+          -179.1621468536047
+        ]
+      },
+      "cross_validation_translation_spread_m": 0.024786968961009546,
+      "cross_validation_rotation_spread_deg": 0.6469508769766267,
+      "heldout_pixel_p95_px_max": null,
+      "model_plane_p95_m_max": 0.02014354099753677,
+      "model_normal_p95_deg_max": 5.480464232190531,
+      "validation_note": "Plane metrics measure model consistency; fixed priors and repeated physical board poses limit independence. No external metrology ground truth."
+    },
+    "fisheye_front": {
+      "role": "前鱼眼",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          0.1552214855825713,
+          -0.004191740177942874,
+          -1.821486339629601
+        ],
+        "rpy_deg": [
+          -89.34435185346211,
+          1.577140620455857,
+          -89.05415256618404
+        ]
+      },
+      "reference_camera": "gmsl_video4",
+      "relative_validation_pass": true,
+      "reference_camera_validation_pass": true,
+      "accepted_frames": 23,
+      "distinct_board_poses": 13,
+      "relative_translation_spread_m": 0.002551251264550931,
+      "relative_rotation_spread_deg": 0.026933869548293576,
+      "relative_heldout_pixel_p95_px_max": 1.4811912521161086,
+      "validation_note": "Relative fisheye fit is conditional on reference-camera calibration. Its spread does not include reference-camera uncertainty."
+    },
+    "fisheye_rear": {
+      "role": "后鱼眼",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          -2.9382936429720847,
+          -0.016872063305794646,
+          -1.733949195292791
+        ],
+        "rpy_deg": [
+          -85.19738536020088,
+          0.7175893906340232,
+          90.62015188657972
+        ]
+      },
+      "reference_camera": "gmsl_video3",
+      "relative_validation_pass": true,
+      "reference_camera_validation_pass": true,
+      "accepted_frames": 14,
+      "distinct_board_poses": 13,
+      "relative_translation_spread_m": 0.00468234507544402,
+      "relative_rotation_spread_deg": 0.13810130152285308,
+      "relative_heldout_pixel_p95_px_max": 2.535645644762548,
+      "validation_note": "Relative fisheye fit is conditional on reference-camera calibration. Its spread does not include reference-camera uncertainty."
+    },
+    "fisheye_left": {
+      "role": "左鱼眼",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          -1.3942483098309917,
+          0.8739771177578276,
+          -2.058260617167642
+        ],
+        "rpy_deg": [
+          -84.6310289514156,
+          1.766126319066736,
+          2.079040091712795
+        ]
+      },
+      "reference_camera": "gmsl_video5",
+      "relative_validation_pass": true,
+      "reference_camera_validation_pass": true,
+      "accepted_frames": 7,
+      "distinct_board_poses": 7,
+      "relative_translation_spread_m": 0.009515085466737575,
+      "relative_rotation_spread_deg": 0.4586522731648123,
+      "relative_heldout_pixel_p95_px_max": 2.1191246307373675,
+      "validation_note": "Relative fisheye fit is conditional on reference-camera calibration. Its spread does not include reference-camera uncertainty."
+    },
+    "fisheye_right": {
+      "role": "右鱼眼",
+      "status": "passed_offline_checks",
+      "quality_pass": true,
+      "candidate": {
+        "parent": "velodyne_top_base_link",
+        "xyz_m": [
+          -1.3819090981959112,
+          -0.888072208600558,
+          -2.029869816502184
+        ],
+        "rpy_deg": [
+          -96.03299320267101,
+          -2.073238052969546,
+          -179.63994454732483
+        ]
+      },
+      "reference_camera": "gmsl_video6",
+      "relative_validation_pass": true,
+      "reference_camera_validation_pass": true,
+      "accepted_frames": 6,
+      "distinct_board_poses": 6,
+      "relative_translation_spread_m": 0.02667035316866375,
+      "relative_rotation_spread_deg": 0.6237695478103157,
+      "relative_heldout_pixel_p95_px_max": 2.893033321428473,
+      "validation_note": "Relative fisheye fit is conditional on reference-camera calibration. Its spread does not include reference-camera uncertainty."
+    },
+    "lidar_top": {
+      "role": "车顶参考雷达 RSHELIOS_16P",
+      "status": "fixed_reference_not_independently_calibrated",
+      "quality_pass": null,
+      "candidate": {
+        "parent": "sensor_kit_base_link",
+        "xyz_m": [
+          0,
+          0,
+          0
+        ],
+        "rpy_deg": [
+          0,
+          0,
+          0
+        ],
+        "source": "existing_black_autoware_reference_not_new_measurement"
+      }
+    }
+  },
+  "transforms": {
+    "gmsl_video0/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.08792229985845616,
+        0.9352885943658249,
+        -1.260655731615825
+      ],
+      "rpy_deg": [
+        -89.266978893391,
+        6.823079675833108,
+        43.29428188863771
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.7226864325461487,
+          -0.09523626550241077,
+          -0.6845833579242748,
+          0.08792229985845616
+        ],
+        [
+          0.680889083271289,
+          -0.07215114857427629,
+          0.728823893709171,
+          0.9352885943658249
+        ],
+        [
+          -0.11880394141485867,
+          -0.9928364746989141,
+          0.01270267734486663,
+          -1.260655731615825
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        0.6674831278346214,
+        0.21935116909576102,
+        -0.30090172539094656,
+        -0.644832916598699
+      ],
+      "status": "passed_offline_checks"
+    },
+    "gmsl_video0/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.08792229985845616,
+        0.9352885943658249,
+        -1.260655731615825
+      ],
+      "rpy_deg": [
+        6.823632839395827,
+        -0.727829374789041,
+        133.2071914074795
+      ],
+      "quaternion_xyzw": [
+        0.02945017252963157,
+        0.052100383765553954,
+        0.916284469460014,
+        0.39603157497330643
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.6845833579242748,
+          -0.7226864325461487,
+          0.09523626550241077,
+          0.08792229985845616
+        ],
+        [
+          0.728823893709171,
+          -0.680889083271289,
+          0.07215114857427629,
+          0.9352885943658249
+        ],
+        [
+          0.01270267734486663,
+          0.11880394141485867,
+          0.9928364746989141,
+          -1.260655731615825
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "gmsl_video3/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -2.999405404277823,
+        -0.18941523138568536,
+        -1.489154094462947
+      ],
+      "rpy_deg": [
+        -85.13854383967067,
+        -1.8524803480325998,
+        88.86678688802189
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.019766674419007757,
+          -0.08409305379025478,
+          -0.996261831491422,
+          -2.999405404277823
+        ],
+        [
+          0.9992818882724087,
+          0.033879691568506065,
+          0.016966857987041006,
+          -0.18941523138568536
+        ],
+        [
+          0.03232624867104855,
+          -0.9958817825442197,
+          0.08470235441477009,
+          -1.489154094462947
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        -0.4746537233699245,
+        -0.4820297352691865,
+        0.5077046356956119,
+        0.5334671312279425
+      ],
+      "status": "passed_offline_checks"
+    },
+    "gmsl_video3/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -2.999405404277823,
+        -0.18941523138568536,
+        -1.489154094462947
+      ],
+      "rpy_deg": [
+        -1.8591639621225973,
+        -4.858909308780209,
+        179.0243173482559
+      ],
+      "quaternion_xyzw": [
+        0.04224415414222173,
+        -0.016569253715796324,
+        0.9989276127813329,
+        0.009193241816534357
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.996261831491422,
+          -0.019766674419007757,
+          0.08409305379025478,
+          -2.999405404277823
+        ],
+        [
+          0.016966857987041006,
+          -0.9992818882724087,
+          -0.033879691568506065,
+          -0.18941523138568536
+        ],
+        [
+          0.08470235441477009,
+          -0.03232624867104855,
+          0.9958817825442197,
+          -1.489154094462947
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "gmsl_video4/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.2140877524721851,
+        -0.010481502306799895,
+        -1.6294099532817958
+      ],
+      "rpy_deg": [
+        -94.73173009288271,
+        -1.6641348827510274,
+        -90.43584735111342
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.007603689620422682,
+          -0.08270819735645629,
+          0.9965447997928651,
+          0.2140877524721851
+        ],
+        [
+          -0.9995493136369986,
+          -0.028313241461039085,
+          -0.009976470607070909,
+          -0.010481502306799895
+        ],
+        [
+          0.029040549443168695,
+          -0.9961715286274822,
+          -0.08245563679958154,
+          -1.6294099532817958
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        0.5251583543656613,
+        -0.5152053194986842,
+        0.4882267132905266,
+        -0.46947508776264074
+      ],
+      "status": "passed_offline_checks"
+    },
+    "gmsl_video4/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.2140877524721851,
+        -0.010481502306799895,
+        -1.6294099532817958
+      ],
+      "rpy_deg": [
+        -1.6698226718802376,
+        4.72972986495352,
+        -0.5735723729229286
+      ],
+      "quaternion_xyzw": [
+        -0.01435233019743148,
+        0.04133093640558911,
+        -0.004399295330454415,
+        0.9990327374587564
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.9965447997928651,
+          0.007603689620422682,
+          0.08270819735645629,
+          0.2140877524721851
+        ],
+        [
+          -0.009976470607070909,
+          0.9995493136369986,
+          0.028313241461039085,
+          -0.010481502306799895
+        ],
+        [
+          -0.08245563679958154,
+          -0.029040549443168695,
+          0.9961715286274822,
+          -1.6294099532817958
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "gmsl_video5/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.20665959513483137,
+        0.9470426219014627,
+        -1.2693474545514443
+      ],
+      "rpy_deg": [
+        -94.85714451514112,
+        3.9121186843000566,
+        -25.94938999714518
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.8970857058125128,
+          -0.09817786807886242,
+          0.43081126104868117,
+          0.20665959513483137
+        ],
+        [
+          -0.43655744984125777,
+          -0.04638808497284164,
+          0.8984796817739674,
+          0.9470426219014627
+        ],
+        [
+          -0.06822631028395962,
+          -0.9940871449687102,
+          -0.08447436766851213,
+          -1.2693474545514443
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        0.7120302238061715,
+        -0.18775021763180297,
+        0.1273067275243306,
+        -0.664496661611471
+      ],
+      "status": "passed_offline_checks"
+    },
+    "gmsl_video5/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.20665959513483137,
+        0.9470426219014627,
+        -1.2693474545514443
+      ],
+      "rpy_deg": [
+        3.9261740828752068,
+        4.8457996451350684,
+        64.38278745017627
+      ],
+      "quaternion_xyzw": [
+        0.0064549639563859455,
+        0.05398852615108645,
+        0.5307349701307544,
+        0.8457919152868881
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.43081126104868117,
+          -0.8970857058125128,
+          0.09817786807886242,
+          0.20665959513483137
+        ],
+        [
+          0.8984796817739674,
+          0.43655744984125777,
+          0.04638808497284164,
+          0.9470426219014627
+        ],
+        [
+          -0.08447436766851213,
+          0.06822631028395962,
+          0.9940871449687102,
+          -1.2693474545514443
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "gmsl_video6/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.2657696785626997,
+        -0.8944876825387053,
+        -1.2776429662672057
+      ],
+      "rpy_deg": [
+        -96.63099501712415,
+        1.4571362821871412,
+        -142.4582544074484
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.7926531830456164,
+          -0.050335076140288704,
+          0.6075914017805093,
+          0.2657696785626997
+        ],
+        [
+          -0.6091422601280416,
+          0.10695213525320604,
+          -0.7858161029724968,
+          -0.8944876825387053
+        ],
+        [
+          -0.025429084406528524,
+          -0.9929892350245957,
+          -0.11543717248579152,
+          -1.2776429662672057
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        -0.23228853511687217,
+        0.7097609616597361,
+        -0.6265508509503875,
+        0.22296960539600366
+      ],
+      "status": "passed_offline_checks"
+    },
+    "gmsl_video6/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.2657696785626997,
+        -0.8944876825387053,
+        -1.2776429662672057
+      ],
+      "rpy_deg": [
+        1.4669452506683447,
+        6.628841122264751,
+        -52.28887787757831
+      ],
+      "quaternion_xyzw": [
+        0.0369455904942401,
+        0.04626452021510855,
+        -0.44052683604862397,
+        0.8957849765614996
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.6075914017805093,
+          0.7926531830456164,
+          0.050335076140288704,
+          0.2657696785626997
+        ],
+        [
+          -0.7858161029724968,
+          0.6091422601280416,
+          -0.10695213525320604,
+          -0.8944876825387053
+        ],
+        [
+          -0.11543717248579152,
+          0.025429084406528524,
+          0.9929892350245957,
+          -1.2776429662672057
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "gmsl_video7/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.14607618398787678,
+        -0.884422522780854,
+        -1.2717446503944432
+      ],
+      "rpy_deg": [
+        -92.9180306947489,
+        -4.244901955022031,
+        148.05444771103325
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.8462235241239372,
+          -0.0357924368967846,
+          -0.5316245373195772,
+          0.14607618398787678
+        ],
+        [
+          0.5276616556157341,
+          0.08231143910924502,
+          -0.8454572751976459,
+          -0.884422522780854
+        ],
+        [
+          0.07401975690400009,
+          -0.9959637184419698,
+          -0.0507675795672591,
+          -1.2717446503944432
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        0.17480890733460724,
+        0.703438437747121,
+        -0.6544357312692044,
+        -0.2152442423260428
+      ],
+      "status": "passed_offline_checks"
+    },
+    "gmsl_video7/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.14607618398787678,
+        -0.884422522780854,
+        -1.2717446503944432
+      ],
+      "rpy_deg": [
+        -4.250392914596094,
+        2.9100189808498635,
+        -122.16173012550928
+      ],
+      "quaternion_xyzw": [
+        -0.004283685743240554,
+        -0.044719020734676145,
+        0.8739636593384876,
+        -0.48391050967783766
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.5316245373195772,
+          0.8462235241239372,
+          0.0357924368967846,
+          0.14607618398787678
+        ],
+        [
+          -0.8454572751976459,
+          -0.5276616556157341,
+          -0.08231143910924502,
+          -0.884422522780854
+        ],
+        [
+          -0.0507675795672591,
+          -0.07401975690400009,
+          0.9959637184419698,
+          -1.2717446503944432
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "velodyne_left_base_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.18431948527771974,
+        0.9254387465621279,
+        -1.2710749992977175
+      ],
+      "rpy_deg": [
+        -0.7571472974230276,
+        2.090625419691149,
+        -1.785812168091557
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.99884900702675,
+          0.03067870773633724,
+          0.036871100516585834,
+          0.18431948527771974
+        ],
+        [
+          -0.031142512912077418,
+          0.9994420597478332,
+          0.012071167985327178,
+          0.9254387465621279
+        ],
+        [
+          -0.036480200810807856,
+          -0.013205532879717423,
+          0.9992471210116975,
+          -1.2710749992977175
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        -0.006321120692160036,
+        0.018343470973249423,
+        -0.015460063365931503,
+        0.9996922261109017
+      ],
+      "status": "passed_offline_checks"
+    },
+    "velodyne_right_base_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.22998432280745545,
+        -0.8819993016198578,
+        -1.2608340308779065
+      ],
+      "rpy_deg": [
+        4.474391913955569,
+        1.8980401845274693,
+        6.673430889796994
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.9926797118669992,
+          -0.11328962096057606,
+          0.041862291268639065,
+          0.22998432280745545
+        ],
+        [
+          0.11614641423839074,
+          0.9904978692050821,
+          -0.07364768536591111,
+          -0.8819993016198578
+        ],
+        [
+          -0.03312099194190167,
+          0.07797071811135957,
+          0.9964053226523749,
+          -1.2608340308779065
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        0.0380017105192063,
+        0.018793846637316706,
+        0.057505959648312975,
+        0.9974445979256763
+      ],
+      "status": "passed_offline_checks"
+    },
+    "velodyne_rear_base_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -3.0443140138844864,
+        -0.0125759001966521,
+        -1.3066762248441572
+      ],
+      "rpy_deg": [
+        -1.8889918938011072,
+        -3.173073567239429,
+        -179.1621468536047
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.9983601329442702,
+          0.012790437757343159,
+          0.055798294324067604,
+          -3.0443140138844864
+        ],
+        [
+          -0.014600356523431005,
+          -0.9993763876441744,
+          -0.032150667312983945,
+          -0.0125759001966521
+        ],
+        [
+          0.05535227670916934,
+          -0.03291261948336837,
+          0.9979242881811501,
+          -1.3066762248441572
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        0.027802727018920215,
+        -0.016274651447465614,
+        0.9994574539180737,
+        -0.006851415778980074
+      ],
+      "status": "passed_offline_checks"
+    },
+    "fisheye_front/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.1552214855825713,
+        -0.004191740177942874,
+        -1.821486339629601
+      ],
+      "rpy_deg": [
+        -89.34435185346211,
+        1.577140620455857,
+        -89.05415256618404
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.016501148744397565,
+          0.010987109449813515,
+          0.9998034784476664,
+          0.1552214855825713
+        ],
+        [
+          -0.9994849705897821,
+          0.027706162404971535,
+          0.016191421492000202,
+          -0.004191740177942874
+        ],
+        [
+          -0.027522820626845912,
+          -0.9995557273062503,
+          0.011438634272294468,
+          -1.821486339629601
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        -0.49430667405648376,
+        0.49994159143550954,
+        -0.49173959651499627,
+        0.5137231612020388
+      ],
+      "status": "passed_offline_checks"
+    },
+    "fisheye_front/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        0.1552214855825713,
+        -0.004191740177942874,
+        -1.821486339629601
+      ],
+      "rpy_deg": [
+        1.5772438350500773,
+        -0.6553997600672894,
+        0.9278013603796913
+      ],
+      "quaternion_xyzw": [
+        0.013809241033034103,
+        -0.005607246112520888,
+        0.008174323654008392,
+        0.9998555116045141
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.9998034784476664,
+          -0.016501148744397565,
+          -0.010987109449813515,
+          0.1552214855825713
+        ],
+        [
+          0.016191421492000202,
+          0.9994849705897821,
+          -0.027706162404971535,
+          -0.004191740177942874
+        ],
+        [
+          0.011438634272294468,
+          0.027522820626845912,
+          0.9995557273062503,
+          -1.821486339629601
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "fisheye_rear/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -2.9382936429720847,
+        -0.016872063305794646,
+        -1.733949195292791
+      ],
+      "rpy_deg": [
+        -85.19738536020088,
+        0.7175893906340232,
+        90.62015188657972
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.010822632083892947,
+          -0.08358333609999108,
+          -0.9964420186649963,
+          -2.9382936429720847
+        ],
+        [
+          0.9998630010191978,
+          -0.013385445667368379,
+          -0.00973699323043703,
+          -0.016872063305794646
+        ],
+        [
+          -0.012523970123740291,
+          -0.9964108870193471,
+          0.08371675102187026,
+          -1.733949195292791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        -0.47928229222494895,
+        -0.4779436251783924,
+        0.5262900409406233,
+        0.514662188544731
+      ],
+      "status": "passed_offline_checks"
+    },
+    "fisheye_rear/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -2.9382936429720847,
+        -0.016872063305794646,
+        -1.733949195292791
+      ],
+      "rpy_deg": [
+        0.7201174295284499,
+        -4.802237095867233,
+        -179.44013715728158
+      ],
+      "quaternion_xyzw": [
+        0.041863156041006495,
+        0.006483259721224421,
+        0.9990890734443477,
+        -0.005144592674667863
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.9964420186649963,
+          0.010822632083892947,
+          0.08358333609999108,
+          -2.9382936429720847
+        ],
+        [
+          -0.00973699323043703,
+          -0.9998630010191978,
+          0.013385445667368379,
+          -0.016872063305794646
+        ],
+        [
+          0.08371675102187026,
+          0.012523970123740291,
+          0.9964108870193471,
+          -1.733949195292791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "fisheye_left/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -1.3942483098309917,
+        0.8739771177578276,
+        -2.058260617167642
+      ],
+      "rpy_deg": [
+        -84.6310289514156,
+        1.766126319066736,
+        2.079040091712795
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.9988670005543888,
+          -0.034058939945666514,
+          -0.033237084909128446,
+          -1.3942483098309917
+        ],
+        [
+          0.03626089882811054,
+          0.09239437116021043,
+          0.9950620218831022,
+          0.8739771177578276
+        ],
+        [
+          -0.030819838086152632,
+          -0.9951398237371908,
+          0.09352469616447079,
+          -2.058260617167642
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        -0.6732287748658897,
+        -0.0008176859652510605,
+        0.02378720480569235,
+        0.7390510922593697
+      ],
+      "status": "passed_offline_checks"
+    },
+    "fisheye_left/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -1.3942483098309917,
+        0.8739771177578276,
+        -2.058260617167642
+      ],
+      "rpy_deg": [
+        1.7739038794774946,
+        -5.366413064736678,
+        91.91308370508077
+      ],
+      "quaternion_xyzw": [
+        0.044395918116960635,
+        -0.021426399276519358,
+        0.7184423789481014,
+        0.6938374881771581
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.033237084909128446,
+          -0.9988670005543888,
+          0.034058939945666514,
+          -1.3942483098309917
+        ],
+        [
+          0.9950620218831022,
+          -0.03626089882811054,
+          -0.09239437116021043,
+          0.8739771177578276
+        ],
+        [
+          0.09352469616447079,
+          0.030819838086152632,
+          0.9951398237371908,
+          -2.058260617167642
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "fisheye_right/camera_optical_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -1.3819090981959112,
+        -0.888072208600558,
+        -2.029869816502184
+      ],
+      "rpy_deg": [
+        -96.03299320267101,
+        -2.073238052969546,
+        -179.63994454732483
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          -0.9993256681607144,
+          -0.03663632667856771,
+          0.002447145815668742,
+          -1.3819090981959112
+        ],
+        [
+          -0.006279998201538579,
+          0.1048729753796796,
+          -0.9944657966253048,
+          -0.888072208600558
+        ],
+        [
+          0.036176934332949634,
+          -0.9938105647468811,
+          -0.10503233225895275,
+          -2.029869816502184
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        -0.01443683412801193,
+        0.7431741006990465,
+        -0.6688460885215076,
+        -0.011346529866135631
+      ],
+      "status": "passed_offline_checks"
+    },
+    "fisheye_right/camera_link": {
+      "parent": "velodyne_top_base_link",
+      "xyz_m": [
+        -1.3819090981959112,
+        -0.888072208600558,
+        -2.029869816502184
+      ],
+      "rpy_deg": [
+        -2.084774390811535,
+        6.029029362449125,
+        -89.85900888239887
+      ],
+      "quaternion_xyzw": [
+        0.02427232409169569,
+        0.050055688085843215,
+        -0.704464942479339,
+        0.7075552467412153
+      ],
+      "matrix_parent_from_sensor": [
+        [
+          0.002447145815668742,
+          0.9993256681607144,
+          0.03663632667856771,
+          -1.3819090981959112
+        ],
+        [
+          -0.9944657966253048,
+          0.006279998201538579,
+          -0.1048729753796796,
+          -0.888072208600558
+        ],
+        [
+          -0.10503233225895275,
+          -0.036176934332949634,
+          0.9938105647468811,
+          -2.029869816502184
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "passed_offline_checks",
+      "derived_from_optical_frame": true
+    },
+    "velodyne_top_base_link": {
+      "parent": "sensor_kit_base_link",
+      "xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_deg": [
+        0,
+        0,
+        0
+      ],
+      "source": "existing_black_autoware_reference_not_new_measurement",
+      "matrix_parent_from_sensor": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "status": "fixed_reference_not_independently_calibrated"
+    }
+  }
+}

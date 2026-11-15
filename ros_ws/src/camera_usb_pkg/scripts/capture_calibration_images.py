@@ -9,11 +9,15 @@ import json
 import math
 from pathlib import Path
 import time
+import sys
 
 import cv2
 import numpy as np
 import yaml
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'drivers/black_vehicle'))
+from xdma_identity import resolve_xdma_channel
 
 RED = "\033[31m"
 GREEN = "\033[32m"
@@ -75,6 +79,8 @@ def select_configured_camera(args: argparse.Namespace) -> tuple[str, str, str]:
     if selected is None:
         raise SystemExit(f"camera menu entry {args.camera_index + 1} is not configured")
 
+    if 'xdma_channel' in selected:
+        return str(resolve_xdma_channel(selected)), str(selected['camera_name']), 'v4l2'
     physical = str(selected["physical_device"])
     for pattern in selected.get("identity_globs", []):
         matches = sorted(glob.glob(str(pattern)))

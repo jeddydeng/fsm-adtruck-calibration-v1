@@ -44,7 +44,7 @@ video0～7 节点存在不代表八路在线：**有效输入是 0、3、4、5�
 ### 网络与磁盘
 
 - 雷达端口/型号以 config/black_vehicle/rslidar.yaml 为准，雷达发往的目的 IP 必须与工控机传感器网口匹配。安装不会配置现场网口。无点云时检查线缆、IP、UDP 端口、已有驱动；不要重复启动抢占端口。
-- Pi 是 192.168.1.187，保留原有发送服务和 **800×600 MJPEG**。网关 API：`http://127.0.0.1:8086/api/stream/status`。联合入口自动复用健康网关，缺失时启动本库接收端。
+- 当前四鱼眼直连工控机USB，使用800×600 MJPEG，不启动Pi网关。固定by-path映射见 `config/black_vehicle/station.yaml`：前9、后8.1、左14、右7。树莓派服务保留不改动。
 - **仅采鱼眼内参时**，先用浏览器或 `curl -f http://127.0.0.1:8086/api/stream/status` 查看网关；不可达则另开终端运行 `./scripts/start_pi_receiver.sh fisheye` 并保持开启。已有服务不要重复启动。
 - 不在工控机运行 drivers/pi_sender；全新 Pi 需另外按其目录说明配置发送端。
 - 开始前 `df -h .` 检查空间。不假定 2 TB 盘在线。默认数据在项目 data/；改用大盘先确认已挂载，再在 config/local.env 设置 CALIBRATION_DATA_ROOT=/实际挂载目录/calibration，避免误写系统盘。
@@ -57,7 +57,7 @@ video0～7 节点存在不代表八路在线：**有效输入是 0、3、4、5�
    | 键 | 相机名称 | 输入 |
    |---|---|---|
    | 1、2、3、4、5、6 | gmsl_video0、3、4、5、6、7 | /dev/video0,3,4,5,6,7，1920×1080 UYVY |
-   | 7、8、9、0 | fisheye_front、rear、left、right | Pi 800×600 |
+   | 7、8、9、0 | fisheye_front、rear、left、right | USB 800×600 |
    | - | traffic_light_front | 未安装，提示并跳过 |
 
 3. 缓慢移板，覆盖中心、边缘、角落，改变距离和倾角，每个位置短暂停稳。避开模糊、反光、遮挡，观察合格图计数和覆盖格，不只看录像时长。尽量达到默认 70 张目标；普通相机求解至少 20 张，鱼眼另有覆盖和稳定性门限。
@@ -151,13 +151,13 @@ ssh -N -L 8765:127.0.0.1:8765 cityu02@100.93.32.20
 
 然后 Mac 浏览器打开 http://127.0.0.1:8765。未自动弹浏览器不代表后端未运行；查看启动输出的日志路径。不把采集 API 暴露到公网。
 
-- `./stop.sh` 停止本项目管理的后台采集及其新建子进程，恢复原 Pi 模式，不强杀外部已有服务。内参在本窗口按停止键或 Ctrl+C；手动开的 Pi/GMSL 发布终端也用 Ctrl+C。
+- `./stop.sh` 停止本项目管理的后台采集及其新建子进程，仅在显式使用旧Pi图传模式时恢复其模式，不强杀外部已有服务。内参在本窗口按停止键或 Ctrl+C；手动开的 Pi/GMSL 发布终端也用 Ctrl+C。
 - 切换模式先停止当前采集；等文件保存完成再关机，不拔电结束录像。
 - 缺少环境/包：核对 pwd、分支、当前 .venv/bin/python 和 ros_ws/install/setup.bash，按首次安装重建，不使用 sudo pip。
 - PCI 身份错误：自定义旧 station.yaml 若还写 expected_pci_address，就仍严格锁地址。确认设备归属后按新默认改 expected_xdma_device: xdma0_user 与 expected_pci_id: '10ee:9038'，不移除所有检查。
 - Missing XDMA / 无 video：检查初始化、内核匹配、卡连接；不能靠关闭身份保护解决。
 - 相机占用：正常结束自己的录制或 ROS 发布；stop.sh 不会结束别人启动的 Autoware。
-- 四鱼眼离线：检查 Pi 供电、192.168.1.187、发送服务及本机 8086 网关，不重复开网关。
+- 四鱼眼离线：检查USB线、固定物理端口及by-path节点，关闭其他占用相机的程序。
 - 雷达离线：核对网口/目的 IP、top 6700/7789、left 6701/7790、right 6702/7791、rear 6699/7788；不修改板算法掩盖断流。
 - 无板短录像状态 2：看 capture.json；画面在线和可标定是两回事。
 
@@ -173,3 +173,7 @@ ssh -N -L 8765:127.0.0.1:8765 cityu02@100.93.32.20
 ```
 
 [验证记录](BLACK_VALIDATION.md)明确区分现场历史证据、本次本机测试、模拟精度。模拟结果不会安装为本车参数；实车精度需实拍复核。
+
+## 已发布的黑车实测参数
+
+10相机实测内参在 `config/black_vehicle/intrinsics/`；联合外参、Autoware格式候选与验证摘要在 [`config/black_vehicle/extrinsics/20261113/`](../config/black_vehicle/extrinsics/20261113/README.md)。目录说明包含坐标方向、度/弧度区别、14传感器清单和后续采集初值的选择方法。实时Autoware参数不自动覆盖。

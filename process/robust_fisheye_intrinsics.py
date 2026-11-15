@@ -21,11 +21,15 @@ import yaml
 from scipy.optimize import least_squares
 
 
+FISHEYE_FIX_K4 = False
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--camera-name", required=True)
+    parser.add_argument("--fix-k4", action="store_true", help="Fix the weakly constrained highest-order term to zero")
     parser.add_argument("--seed-attempts", type=int, default=36)
     parser.add_argument("--seed-views", type=int, default=28)
     parser.add_argument("--max-view-error-px", type=float, default=0.9)
@@ -216,6 +220,9 @@ def calibrate(
         | cv2.fisheye.CALIB_FIX_SKEW
         | cv2.fisheye.CALIB_USE_INTRINSIC_GUESS
     )
+    if FISHEYE_FIX_K4:
+        flags |= cv2.fisheye.CALIB_FIX_K4
+        distortion[3] = 0
     rms, camera, distortion, _, _ = cv2.fisheye.calibrate(
         objects,
         images,
@@ -291,6 +298,8 @@ def alternating_calibrate(
     cycles: int = 5,
 ) -> tuple[float, np.ndarray, np.ndarray, list[int]]:
     """Alternate planar pose estimation with robust 8-parameter optimisation."""
+    if FISHEYE_FIX_K4:
+        raise RuntimeError("Fixed-k4 mode requires an OpenCV seed; supply a validated same-camera reference")
     if camera_guess is None:
         camera = np.asarray(
             [[focal, 0.0, size[0] / 2.0], [0.0, focal, size[1] / 2.0], [0.0, 0.0, 1.0]],
@@ -606,9 +615,9 @@ def save_preview(
 ) -> None:
     picks = np.linspace(0, len(views) - 1, 6, dtype=int)
     tiles = []
-    new_camera = cv2.fisheye.estimateNewCameraMatrixForUndistortRectify(
-        camera, distortion, size, np.eye(3), balance=0.45
-    )
+    # A perspective preview must not use the black vignette corners as valid rays.
+    focal = size[0] / (2 * np.tan(np.radians(60)))
+    new_camera = np.array([[focal, 0, size[0]/2], [0, focal, size[1]/2], [0, 0, 1.]])
     map1, map2 = cv2.fisheye.initUndistortRectifyMap(
         camera, distortion, np.eye(3), new_camera, size, cv2.CV_16SC2
     )
@@ -671,8 +680,18 @@ def save_reprojection_preview(
         cv2.imwrite(str(path), preview, [cv2.IMWRITE_JPEG_QUALITY, 92])
 
 
+def fisheye_domain_check(distortion: np.ndarray) -> dict[str, Any]:
+    theta = np.linspace(0, np.pi/2, 4096)
+    d = np.asarray(distortion).reshape(4)
+    derivative = 1 + 3*d[0]*theta**2 + 5*d[1]*theta**4 + 7*d[2]*theta**6 + 9*d[3]*theta**8
+    return {"monotonic": bool(np.isfinite(derivative).all() and np.min(derivative)>0),
+            "maximum_theta_degrees": 90, "minimum_radial_derivative": float(np.min(derivative))}
+
+
 def main() -> int:
+    global FISHEYE_FIX_K4
     args = parse_args()
+    FISHEYE_FIX_K4 = args.fix_k4
     views, size, detection_rejected = detect_views(args.input_dir)
     camera, distortion, seed_indices, search = find_candidate(views, size, args)
     initial_errors = np.asarray([project_error(view, camera, distortion) for view in views])
@@ -781,8 +800,10 @@ def main() -> int:
     finite_errors = errors[np.isfinite(errors)]
     if not len(finite_errors):
         raise RuntimeError("all final per-view pose evaluations failed")
+    angular_validity = fisheye_domain_check(distortion)
     quality_pass = bool(
-        len(accepted_indices) >= 30
+        angular_validity["monotonic"]
+        and len(accepted_indices) >= 30
         and len(bootstrap) >= 4
         and float(np.median(accepted_errors)) <= 0.65
         and float(np.quantile(accepted_errors, 0.95)) <= args.max_view_error_px
@@ -819,6 +840,8 @@ def main() -> int:
         "resolution": list(size),
         "model": "equidistant",
         "quality_pass": quality_pass,
+        "angular_validity": angular_validity,
+        "optimisation_constraints": {"fixed_k4": FISHEYE_FIX_K4},
         "target": {
             "type": "charuco",
             "squares": [12, 8],
